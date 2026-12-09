@@ -4,7 +4,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| バージョン | 2.0.0 |
+| バージョン | 2.0.1 |
 | 状態 | 公開中 |
 | 公開先 | [taipingu.vercel.app](https://taipingu.vercel.app) |
 | 実装 | 静的 Web サイト（素の HTML / CSS / JavaScript、ビルド不要）＋ Windows 版（.NET 8 / WinForms） |
@@ -39,8 +39,8 @@
 ## 📋 技術メモ
 
 - 素の HTML/CSS/JS のみ。外部リソース・ライブラリ不使用、フォントはシステムの日本語フォントスタック。
-- ローマ字判定は「かなユニットごとの候補表 + 深さ優先マッチ」で実装。入力文字列全体を再評価し、最も進んだ解釈を採用するため、「ん」の曖昧さ（n か nn か）も文脈で吸収します。純ロジックは `js/typing-core.js` に分離し、`npm test`（Node 標準のテストランナー）で検証します。
-- PWA 対応: `manifest.webmanifest` と Service Worker（`sw.js`、キャッシュ名 `taipingu-v2`、同一オリジンGETをキャッシュ）でオフラインでも動作し、ホーム画面に追加できます。
+- ローマ字判定は「かなユニットごとの候補表 + 深さ優先マッチ」で実装。入力文字列全体を再評価し、最も進んだ解釈を採用するため、「ん」の曖昧さ（n か nn か）も文脈で吸収します。純ロジックは `typing-core.js` に分離し、`npm test`（Node 標準のテストランナー）で検証します。
+- PWA 対応: `manifest.webmanifest` と Service Worker（`sw.js`、キャッシュ名 `taipingu-v3`、同一オリジンGETをキャッシュ）でオフラインでも動作し、ホーム画面に追加できます。
 - テーマはダーク既定で、右上のボタンからライトへ手動切り替え（設定は localStorage の `taipingu-theme` に保存）。
 - スコアは端末の localStorage にのみ保存され、外部送信はしません。
 
@@ -49,7 +49,7 @@
 ```
 index.html            画面（モード選択／ゲーム／結果）
 style.css             スタイル（モバイルファースト、テーマ切替対応）
-js/typing-core.js     ローマ字判定・お題文・スコア計算の純ロジック（DOM 非依存）
+typing-core.js        ローマ字判定・お題文・スコア計算の純ロジック（DOM 非依存）
 app.js                画面遷移・入力・タイマー・結果表示・スコアカード
 sw.js                 Service Worker
 manifest.webmanifest  PWAマニフェスト

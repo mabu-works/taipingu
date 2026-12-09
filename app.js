@@ -2,7 +2,7 @@
 // ==========================================
 // タイピング道場 app.js
 // 画面遷移・入力イベント・タイマー・結果表示・スコアカードを担当する。
-// ローマ字判定とスコア計算の純ロジックは js/typing-core.js にある。
+// ローマ字判定とスコア計算の純ロジックは typing-core.js にある。
 // ==========================================
 
 const Core = window.TypingCore;
@@ -22,7 +22,7 @@ function loadBest() {
   try {
     return {
       s60: Core.parseBest60(localStorage.getItem(Core.BEST_KEY_60)),
-      ta: Core.parseBestTa(localStorage.getItem(Core.BEST_KEY_TA))
+      ta: Core.parseBestTa(localStorage.getItem(Core.BEST_KEY_TA)),
     };
   } catch {
     return { s60: null, ta: null };
@@ -36,19 +36,19 @@ function renderBest() {
 
 // ゲーム状態
 const G = {
-  mode: null,          // "60" | "ta"
-  units: [],           // 現在の文のユニット
-  typed: "",           // 現在の文で受け付けたローマ字
-  queue: [],           // 残りの文インデックス
+  mode: null, // "60" | "ta"
+  units: [], // 現在の文のユニット
+  typed: "", // 現在の文で受け付けたローマ字
+  queue: [], // 残りの文インデックス
   started: false,
   finished: false,
   startAt: 0,
   timerId: null,
-  totalCorrect: 0,     // 正しく打てたローマ字数（全モード累計）
-  totalKeys: 0,        // 総打鍵数
+  totalCorrect: 0, // 正しく打てたローマ字数（全モード累計）
+  totalKeys: 0, // 総打鍵数
   miss: 0,
   sentencesDone: 0,
-  lastResult: null
+  lastResult: null,
 };
 
 // お題文の順序をシャッフルする（Fisher-Yates）
@@ -71,12 +71,16 @@ function startGame(mode) {
   G.totalKeys = 0;
   G.miss = 0;
   G.sentencesDone = 0;
-  if (G.timerId) { clearInterval(G.timerId); G.timerId = null; }
+  if (G.timerId) {
+    clearInterval(G.timerId);
+    G.timerId = null;
+  }
   nextSentence();
   showScreen("game");
-  $("game-note").textContent = mode === "60"
-    ? "最初のキーを押すと60秒カウントが始まります。"
-    : "最初のキーを押すと計測が始まります。1文を打ち切ろう。";
+  $("game-note").textContent =
+    mode === "60"
+      ? "最初のキーを押すと60秒カウントが始まります。"
+      : "最初のキーを押すと計測が始まります。1文を打ち切ろう。";
   $("typer").value = "";
   $("typer").focus();
   updateHud(0);
@@ -97,7 +101,7 @@ function renderSentence() {
   // かな表示
   let kanaHtml = "";
   G.units.forEach((u, i) => {
-    const cls = i < m.unitsDone ? "done" : (i === m.unitsDone ? "current" : "rest");
+    const cls = i < m.unitsDone ? "done" : i === m.unitsDone ? "current" : "rest";
     kanaHtml += `<span class="${cls}">${u.kana}</span>`;
   });
   $("sentence-kana").innerHTML = kanaHtml;
@@ -107,7 +111,9 @@ function renderSentence() {
     if (i < m.unitsDone) {
       romaHtml += `<span class="done">${u.canonical}</span>`;
     } else if (i === m.unitsDone) {
-      const donePart = G.typed.length ? `<span class="partial">${escapeHtml(currentPartialText(m))}</span>` : "";
+      const donePart = G.typed.length
+        ? `<span class="partial">${escapeHtml(currentPartialText(m))}</span>`
+        : "";
       romaHtml += `<span class="current">${donePart}${u.canonical.slice(m.partial)}</span>`;
     } else {
       romaHtml += `<span class="rest">${u.canonical}</span>`;
@@ -123,7 +129,10 @@ function currentPartialText(m) {
   return unit.canonical.slice(0, m.partial);
 }
 function escapeHtml(s) {
-  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  return s.replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+  );
 }
 
 function currentAccuracy() {
@@ -189,7 +198,10 @@ function handleChar(ch) {
 function finishGame(elapsedSec) {
   if (G.finished) return;
   G.finished = true;
-  if (G.timerId) { clearInterval(G.timerId); G.timerId = null; }
+  if (G.timerId) {
+    clearInterval(G.timerId);
+    G.timerId = null;
+  }
   const acc = currentAccuracy();
   const cpmValue = Core.cpm(G.totalCorrect, elapsedSec);
   const wpmValue = Core.wpm(cpmValue);
@@ -200,12 +212,18 @@ function finishGame(elapsedSec) {
   try {
     if (G.mode === "60") {
       if (!best.s60 || score > best.s60.score) {
-        localStorage.setItem(Core.BEST_KEY_60, JSON.stringify({ score, cpm: cpmValue, acc, date: Date.now() }));
+        localStorage.setItem(
+          Core.BEST_KEY_60,
+          JSON.stringify({ score, cpm: cpmValue, acc, date: Date.now() }),
+        );
         isNewBest = true;
       }
     } else {
       if (!best.ta || elapsedSec < best.ta.time) {
-        localStorage.setItem(Core.BEST_KEY_TA, JSON.stringify({ time: elapsedSec, cpm: cpmValue, acc, date: Date.now() }));
+        localStorage.setItem(
+          Core.BEST_KEY_TA,
+          JSON.stringify({ time: elapsedSec, cpm: cpmValue, acc, date: Date.now() }),
+        );
         isNewBest = true;
       }
     }
@@ -214,8 +232,15 @@ function finishGame(elapsedSec) {
   }
 
   G.lastResult = {
-    mode: G.mode, score, chars: G.totalCorrect, cpm: cpmValue, wpm: wpmValue, acc,
-    miss: G.miss, time: elapsedSec, sentences: G.sentencesDone
+    mode: G.mode,
+    score,
+    chars: G.totalCorrect,
+    cpm: cpmValue,
+    wpm: wpmValue,
+    acc,
+    miss: G.miss,
+    time: elapsedSec,
+    sentences: G.sentencesDone,
   };
 
   $("result-title").textContent = G.mode === "60" ? "60秒チャレンジ 結果" : "タイムアタック 結果";
@@ -226,7 +251,8 @@ function finishGame(elapsedSec) {
   $("res-wpm").textContent = `${wpmValue}`;
   $("res-acc").textContent = `${acc}%`;
   $("res-miss").textContent = `${G.miss} 回`;
-  $("res-time").textContent = G.mode === "60" ? `60.0 秒（${G.sentencesDone} 文完走）` : `${elapsedSec.toFixed(1)} 秒`;
+  $("res-time").textContent =
+    G.mode === "60" ? `60.0 秒（${G.sentencesDone} 文完走）` : `${elapsedSec.toFixed(1)} 秒`;
   renderBest();
   showScreen("result");
 }
@@ -238,7 +264,8 @@ function drawScoreCard() {
   const r = G.lastResult;
   if (!r) return;
   const canvas = document.createElement("canvas");
-  canvas.width = 1200; canvas.height = 630;
+  canvas.width = 1200;
+  canvas.height = 630;
   const ctx = canvas.getContext("2d");
   // 背景
   const grad = ctx.createLinearGradient(0, 0, 1200, 630);
@@ -247,8 +274,12 @@ function drawScoreCard() {
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 1200, 630);
   ctx.fillStyle = "rgba(255,255,255,0.12)";
-  ctx.beginPath(); ctx.arc(1080, 90, 190, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.arc(90, 570, 140, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath();
+  ctx.arc(1080, 90, 190, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(90, 570, 140, 0, Math.PI * 2);
+  ctx.fill();
   const fontStack = '"Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Yu Gothic",sans-serif';
   ctx.fillStyle = "#ffffff";
   ctx.textAlign = "left";
@@ -268,7 +299,7 @@ function drawScoreCard() {
   ctx.font = `400 40px ${fontStack}`;
   const lines = [
     `CPM ${r.cpm} / WPM ${r.wpm}`,
-    `正確率 ${r.acc}% ・ ミス ${r.miss} 回 ・ ${r.chars} 文字`
+    `正確率 ${r.acc}% ・ ミス ${r.miss} 回 ・ ${r.chars} 文字`,
   ];
   lines.forEach((line, i) => ctx.fillText(line, 70, 450 + i * 62));
   const d = new Date();
@@ -288,13 +319,19 @@ function drawScoreCard() {
 $("btn-mode-60").addEventListener("click", () => startGame("60"));
 $("btn-mode-ta").addEventListener("click", () => startGame("ta"));
 $("btn-quit").addEventListener("click", () => {
-  if (G.timerId) { clearInterval(G.timerId); G.timerId = null; }
+  if (G.timerId) {
+    clearInterval(G.timerId);
+    G.timerId = null;
+  }
   G.finished = true;
   renderBest();
   showScreen("home");
 });
 $("btn-retry").addEventListener("click", () => startGame(G.mode));
-$("btn-home").addEventListener("click", () => { renderBest(); showScreen("home"); });
+$("btn-home").addEventListener("click", () => {
+  renderBest();
+  showScreen("home");
+});
 $("btn-card").addEventListener("click", drawScoreCard);
 
 // 入力：物理キーボード（keydown）とモバイル（inputイベント差分）の両対応
@@ -335,7 +372,11 @@ $("screen-game").addEventListener("click", () => $("typer").focus());
   }
   var current = root.getAttribute("data-theme");
   if (current !== "light" && current !== "dark") {
-    try { current = localStorage.getItem(Core.THEME_KEY); } catch (e) { current = null; }
+    try {
+      current = localStorage.getItem(Core.THEME_KEY);
+    } catch (e) {
+      current = null;
+    }
   }
   apply(current === "light" ? "light" : "dark");
   var btn = document.getElementById("themeToggle");
@@ -343,7 +384,11 @@ $("screen-game").addEventListener("click", () => $("typer").focus());
     btn.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
       apply(next);
-      try { localStorage.setItem(Core.THEME_KEY, next); } catch (e) { /* 保存できなくても切り替え自体は有効 */ }
+      try {
+        localStorage.setItem(Core.THEME_KEY, next);
+      } catch (e) {
+        /* 保存できなくても切り替え自体は有効 */
+      }
     });
   }
 })();

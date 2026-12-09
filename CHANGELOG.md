@@ -2,6 +2,14 @@
 
 更新履歴はこのファイルに記録します。
 
+## v2.0.1（2026-12-09）
+
+### 変更
+
+- コード整形: `.editorconfig` と `.prettierrc.json`（2スペースインデント、LF、末尾改行、ダブルクォート、printWidth 100）を追加し、Web ファイル一式（HTML / CSS / JS / JSON / マニフェスト）を Prettier で統一整形した。挙動・保存形式は変更なし
+- ディレクトリ構造: `js/typing-core.js` をルートの `typing-core.js` へ移動し、sabasute・shuchuya と同じフラット構成（ルートに index.html / style.css / app.js / *-core.js / sw.js、icons・tests は役割別フォルダ）に統一した。index.html・sw.js・テスト・package.json・README・DESIGN の参照をすべて追随させた（公開URLは変更なし）
+- Service Worker のキャッシュ名を `taipingu-v3` に更新した
+
 ## v2.0.0（2026-12-09）
 
 ### 変更

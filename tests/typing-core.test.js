@@ -2,7 +2,7 @@
 // 🧪 typing-core のユニットテスト（node:test、依存なし）
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const Core = require("../js/typing-core.js");
+const Core = require("../typing-core.js");
 
 const { tokenize, matchProgress } = Core;
 
@@ -20,7 +20,9 @@ test("sentences: exactly 34 sentences are shipped", () => {
 
 test("sentences: every sentence tokenizes with no skipped characters", () => {
   for (const s of Core.SENTENCES) {
-    const joined = tokenize(s).map((u) => u.kana).join("");
+    const joined = tokenize(s)
+      .map((u) => u.kana)
+      .join("");
     assert.equal(joined, s, `sentence fully covered: ${s}`);
   }
 });
@@ -68,7 +70,10 @@ test("tokenize: trailing sokuon becomes a solo unit", () => {
 
 test("tokenize: unknown characters are skipped", () => {
   const units = tokenize("あ漢字い");
-  assert.deepEqual(units.map((u) => u.kana), ["あ", "い"]);
+  assert.deepEqual(
+    units.map((u) => u.kana),
+    ["あ", "い"],
+  );
 });
 
 // ------------------------------------------
@@ -76,17 +81,30 @@ test("tokenize: unknown characters are skipped", () => {
 // ------------------------------------------
 test("judgement: major spelling variants are accepted", () => {
   const cases = [
-    ["し", "shi"], ["し", "si"],
-    ["ち", "chi"], ["ち", "ti"],
-    ["つ", "tsu"], ["つ", "tu"],
-    ["ふ", "fu"], ["ふ", "hu"],
-    ["じ", "ji"], ["じ", "zi"],
-    ["ぢ", "di"], ["ぢ", "ji"],
-    ["づ", "du"], ["づ", "zu"],
-    ["しゃ", "sha"], ["しゃ", "sya"],
-    ["ちゃ", "cha"], ["ちゃ", "tya"], ["ちゃ", "cya"],
-    ["じゃ", "ja"], ["じゃ", "jya"], ["じゃ", "zya"],
-    ["しゅくだい", "shukudai"], ["しゅくだい", "syukudai"]
+    ["し", "shi"],
+    ["し", "si"],
+    ["ち", "chi"],
+    ["ち", "ti"],
+    ["つ", "tsu"],
+    ["つ", "tu"],
+    ["ふ", "fu"],
+    ["ふ", "hu"],
+    ["じ", "ji"],
+    ["じ", "zi"],
+    ["ぢ", "di"],
+    ["ぢ", "ji"],
+    ["づ", "du"],
+    ["づ", "zu"],
+    ["しゃ", "sha"],
+    ["しゃ", "sya"],
+    ["ちゃ", "cha"],
+    ["ちゃ", "tya"],
+    ["ちゃ", "cya"],
+    ["じゃ", "ja"],
+    ["じゃ", "jya"],
+    ["じゃ", "zya"],
+    ["しゅくだい", "shukudai"],
+    ["しゅくだい", "syukudai"],
   ];
   for (const [kana, typed] of cases) {
     assert.ok(completes(kana, typed), `${kana} = ${typed}`);
@@ -94,10 +112,7 @@ test("judgement: major spelling variants are accepted", () => {
 });
 
 test("judgement: full sentence typed with variant spellings completes", () => {
-  assert.ok(completes(
-    "しゅくだいをおわらせてからあそぶ",
-    "syukudaiwoowarasetekaraasobu"
-  ));
+  assert.ok(completes("しゅくだいをおわらせてからあそぶ", "syukudaiwoowarasetekaraasobu"));
 });
 
 test("judgement: wrong keys are invalid", () => {
@@ -187,9 +202,19 @@ test("storage: localStorage keys are unchanged", () => {
 
 test("storage: saved best records round-trip in the stored JSON shape", () => {
   const saved60 = JSON.stringify({ score: 263, cpm: 300, acc: 87.5, date: 1764330000000 });
-  assert.deepEqual(Core.parseBest60(saved60), { score: 263, cpm: 300, acc: 87.5, date: 1764330000000 });
+  assert.deepEqual(Core.parseBest60(saved60), {
+    score: 263,
+    cpm: 300,
+    acc: 87.5,
+    date: 1764330000000,
+  });
   const savedTa = JSON.stringify({ time: 12.34, cpm: 280, acc: 95.5, date: 1764330000000 });
-  assert.deepEqual(Core.parseBestTa(savedTa), { time: 12.34, cpm: 280, acc: 95.5, date: 1764330000000 });
+  assert.deepEqual(Core.parseBestTa(savedTa), {
+    time: 12.34,
+    cpm: 280,
+    acc: 95.5,
+    date: 1764330000000,
+  });
 });
 
 test("storage: broken or shape-mismatched records parse as null", () => {
@@ -203,11 +228,11 @@ test("storage: broken or shape-mismatched records parse as null", () => {
 test("storage: best display strings match the home screen format", () => {
   assert.equal(
     Core.formatBest60({ score: 263, cpm: 300, acc: 87.5 }),
-    "263 点（300 CPM / 正確率 87.5%）"
+    "263 点（300 CPM / 正確率 87.5%）",
   );
   assert.equal(
     Core.formatBestTa({ time: 12.34, cpm: 280, acc: 95.5 }),
-    "12.3 秒（280 CPM / 正確率 95.5%）"
+    "12.3 秒（280 CPM / 正確率 95.5%）",
   );
   assert.equal(Core.formatBest60(null), null);
   assert.equal(Core.formatBestTa(null), null);
