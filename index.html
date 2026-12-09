@@ -20,32 +20,37 @@ try {
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav class="topbar">
-  <div class="wrap topbar-in">
-    <a class="brand" href="#top">⌨️ タイピング道場</a>
-    <span class="topbar-links">
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">🌙</button>
-    </span>
-  </div>
-</nav>
+<a class="skip-link" href="#main">本文へスキップ</a>
 
-<header class="site-header wrap" id="top">
-  <p class="eyebrow">TYPING DOJO</p>
-  <h1>⌨️ <span class="title-text">タイピング道場</span></h1>
-  <p class="tagline">ひらがなのお題をローマ字で打とう</p>
+<header class="site-header">
+  <nav class="topbar" aria-label="サイト内ナビゲーション">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#top">タイピング道場</a>
+      <span class="topbar-links">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え" aria-pressed="false">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4 6.8 6.8 0 0 0 20 13.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+      </span>
+    </div>
+  </nav>
+  <div class="hero wrap" id="top">
+    <p class="eyebrow">TYPING DOJO</p>
+    <h1><span class="title-text">タイピング道場</span></h1>
+    <p class="tagline">ひらがなのお題をローマ字で打とう</p>
+  </div>
 </header>
 
-<main>
-  <!-- 🎮 モード選択 -->
-  <section id="screen-home" class="screen">
+<main id="main">
+  <section id="screen-home" class="screen" aria-labelledby="home-heading">
     <div class="card">
-      <h2 class="sec-title">モードを選ぶ</h2>
-      <button id="btn-mode-60" class="btn btn-primary btn-big">⏱ 60秒チャレンジ</button>
+      <h2 class="sec-title" id="home-heading">モードを選ぶ</h2>
+      <button id="btn-mode-60" class="btn btn-primary btn-big">60秒チャレンジ</button>
       <p class="mode-desc">60秒で何文字打てるか。打てた文字数と正確さでスコアが決まります。</p>
-      <button id="btn-mode-ta" class="btn btn-primary btn-big">🏃 1文タイムアタック</button>
+      <button id="btn-mode-ta" class="btn btn-primary btn-big">1文タイムアタック</button>
       <p class="mode-desc">1文を打ち切るまでのタイムを競います。</p>
       <div class="best-box">
-        <h3>🏆 ベストスコア</h3>
+        <h3>ベストスコア</h3>
         <p>60秒チャレンジ: <strong id="best-60">―</strong></p>
         <p>タイムアタック: <strong id="best-ta">―</strong></p>
       </div>
@@ -62,13 +67,13 @@ try {
     </div>
   </section>
 
-  <!-- 🎮 ゲーム画面 -->
-  <section id="screen-game" class="screen hidden">
+  <section id="screen-game" class="screen hidden" aria-labelledby="game-heading">
+    <h2 class="sr-only" id="game-heading">ゲーム</h2>
     <div class="card">
       <div class="hud">
-        <div class="hud-item">⏱ <span id="hud-time">60.0</span></div>
-        <div class="hud-item">✔ <span id="hud-correct">0</span>文字</div>
-        <div class="hud-item">✖ ミス <span id="hud-miss">0</span></div>
+        <div class="hud-item">時間 <span id="hud-time">60.0</span></div>
+        <div class="hud-item">正解 <span id="hud-correct">0</span>文字</div>
+        <div class="hud-item">ミス <span id="hud-miss">0</span></div>
         <div class="hud-item">正確率 <span id="hud-acc">100%</span></div>
       </div>
       <div id="sentence-kana" class="sentence" aria-label="お題文（かな）"></div>
@@ -80,22 +85,21 @@ try {
     </div>
   </section>
 
-  <!-- 🏆 結果画面 -->
-  <section id="screen-result" class="screen hidden">
+  <section id="screen-result" class="screen hidden" aria-labelledby="result-title">
     <div class="card">
       <h2 id="result-title" class="sec-title">結果</h2>
-      <p id="result-newbest" class="newbest hidden">🎉 ベストスコア更新！</p>
+      <p id="result-newbest" class="newbest hidden">ベストスコア更新！</p>
       <table class="result-table">
-        <tr><th>スコア</th><td id="res-score">―</td></tr>
-        <tr><th>打てた文字数</th><td id="res-chars">―</td></tr>
-        <tr><th>CPM（1分あたり文字数）</th><td id="res-cpm">―</td></tr>
-        <tr><th>WPM（1分あたり単語数）</th><td id="res-wpm">―</td></tr>
-        <tr><th>正確率</th><td id="res-acc">―</td></tr>
-        <tr><th>ミス</th><td id="res-miss">―</td></tr>
-        <tr><th>タイム</th><td id="res-time">―</td></tr>
+        <tr><th scope="row">スコア</th><td id="res-score">―</td></tr>
+        <tr><th scope="row">打てた文字数</th><td id="res-chars">―</td></tr>
+        <tr><th scope="row">CPM（1分あたり文字数）</th><td id="res-cpm">―</td></tr>
+        <tr><th scope="row">WPM（1分あたり単語数）</th><td id="res-wpm">―</td></tr>
+        <tr><th scope="row">正確率</th><td id="res-acc">―</td></tr>
+        <tr><th scope="row">ミス</th><td id="res-miss">―</td></tr>
+        <tr><th scope="row">タイム</th><td id="res-time">―</td></tr>
       </table>
       <div class="result-btns">
-        <button id="btn-card" class="btn btn-primary">🖼 スコアカードを保存</button>
+        <button id="btn-card" class="btn btn-primary">スコアカードを保存</button>
         <button id="btn-retry" class="btn">もう一度</button>
         <button id="btn-home" class="btn btn-ghost">モード選択へ</button>
       </div>
@@ -103,8 +107,17 @@ try {
   </section>
 </main>
 
-<footer class="site-footer wrap">
-  <p>タイピング道場 — スコアはこの端末にだけ保存されます</p>
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <p class="footer-brand">タイピング道場</p>
+    <p class="footer-desc">ひらがなのお題をローマ字で打つ、日本語タイピングゲーム。スコアはこの端末にだけ保存されます。</p>
+    <nav aria-label="フッターナビゲーション">
+      <ul class="footer-nav">
+        <li><a href="#top">トップへ</a></li>
+        <li><a href="#screen-home">モード選択</a></li>
+      </ul>
+    </nav>
+  </div>
 </footer>
 
 <script src="js/typing-core.js"></script>
