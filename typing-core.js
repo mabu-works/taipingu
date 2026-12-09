@@ -293,28 +293,28 @@ function matchProgress(units, typed) {
 // 📊 スコア計算
 // ------------------------------------------
 
-// 正確率（小数第1位まで）。打鍵数が 0 のときは 100。
+// 📈 正確率（小数第1位まで）。打鍵数が 0 のときは 100。
 function accuracy(correct, keys) {
   return keys === 0 ? 100 : Math.round((correct / keys) * 1000) / 10;
 }
 
-// CPM（1分あたり文字数）
+// 🔤 CPM（1分あたり文字数）
 function cpm(correct, elapsedSec) {
   const minutes = elapsedSec / 60;
   return minutes > 0 ? Math.round(correct / minutes) : 0;
 }
 
-// WPM（1単語 = 5文字の慣例で CPM から換算）
+// 🔤 WPM（1単語 = 5文字の慣例で CPM から換算）
 function wpm(cpmValue) {
   return Math.round(cpmValue / 5);
 }
 
-// モード別スコア：60秒は「正打数 × 正確率」、タイムアタックは CPM
+// 🎛️ モード別スコア：60秒は「正打数 × 正確率」、タイムアタックは CPM
 function scoreFor(mode, correct, acc, cpmValue) {
   return mode === "60" ? Math.round(correct * (acc / 100)) : cpmValue;
 }
 
-// HUD 用の正確率表示（末尾の .0 を落とす）
+// 👀 HUD 用の正確率表示（末尾の .0 を落とす）
 function formatAccuracy(acc) {
   return acc.toFixed(1).replace(/\.0$/, "");
 }
@@ -332,7 +332,7 @@ function isFiniteNumber(v) {
   return typeof v === "number" && Number.isFinite(v);
 }
 
-// 保存済み JSON 文字列を検証して取り出す（壊れていたら null）
+// 💾 保存済み JSON 文字列を検証して取り出す（壊れていたら null）
 function parseBest60(json) {
   const e = parseJsonOrNull(json);
   if (!e || !isFiniteNumber(e.score) || !isFiniteNumber(e.cpm) || !isFiniteNumber(e.acc))
@@ -355,7 +355,7 @@ function parseJsonOrNull(json) {
   }
 }
 
-// ベスト表示の文字列（記録なしは呼び出し側で出し分けるため null を返す）
+// 🏆 ベスト表示の文字列（記録なしは呼び出し側で出し分けるため null を返す）
 function formatBest60(entry) {
   return entry ? `${entry.score} 点（${entry.cpm} CPM / 正確率 ${entry.acc}%）` : null;
 }

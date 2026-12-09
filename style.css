@@ -1,11 +1,11 @@
 /* ============================================================
-   タイピング道場 ― スタイル
-   層構成: 1. デザイントークン / 2. ベース / 3. レイアウト
-           4. コンポーネント / 5. ユーティリティ・モーション
+   🎨 タイピング道場 ― スタイル
+   層構成: デザイントークン / ベース / レイアウト
+           コンポーネント / ユーティリティ・モーション
    ダーク既定＋ライト切替。配色は従来の雰囲気を維持する。
    ============================================================ */
 
-/* ---------- 1. デザイントークン ---------- */
+/* ---------- 🎨 デザイントークン ---------- */
 :root {
   --bg: #0a0f1c;
   --panel: #111a2c;
@@ -41,14 +41,14 @@
   --bar-bg: rgba(243, 245, 250, 0.88);
   --done: #15803d;
   --current-bg: #dbe4ff;
-  /* 旧 #8a97a8 は白背景で 2.97:1 と不足していたため 4.5:1 以上へ調整 */
+  /* ⚠️ 旧 #8a97a8 は白背景で 2.97:1 と不足していたため 4.5:1 以上へ調整 */
   --rest: #546a84;
   --partial: #0f766e;
   --danger: #dc2626;
   color-scheme: light;
 }
 
-/* ---------- 2. ベース ---------- */
+/* ---------- 🧱 ベース ---------- */
 * {
   box-sizing: border-box;
 }
@@ -79,7 +79,7 @@ input:focus-visible {
   outline-offset: 2px;
 }
 
-/* ---------- 3. レイアウト ---------- */
+/* ---------- 📐 レイアウト ---------- */
 .wrap {
   max-width: var(--content-width);
   margin: 0 auto;
@@ -119,8 +119,8 @@ main {
   border: 0;
 }
 
-/* ---------- 4. コンポーネント ---------- */
-/* トップバー */
+/* ---------- 🧩 コンポーネント ---------- */
+/* 🧭 トップバー */
 .topbar {
   position: sticky;
   top: 0;
@@ -172,7 +172,7 @@ main {
   display: none;
 }
 
-/* ヘッダー */
+/* 📑 ヘッダー */
 .hero {
   padding: 30px 0 4px;
   text-align: left;
@@ -208,7 +208,7 @@ main {
   font-size: 0.95rem;
 }
 
-/* カード */
+/* 🃏 カード */
 .card {
   background: linear-gradient(180deg, var(--panel-2), var(--panel));
   border: 1px solid var(--border);
@@ -238,7 +238,7 @@ main {
   display: none !important;
 }
 
-/* ボタン */
+/* 🔘 ボタン */
 .btn {
   display: inline-block;
   border: 1px solid var(--border);
@@ -283,7 +283,7 @@ main {
   margin: 0.1rem 0 0.8rem;
 }
 
-/* ベスト・遊び方 */
+/* 🏆 ベスト・遊び方 */
 .best-box {
   background: var(--tile-bg);
   border: 1px solid var(--border);
@@ -315,7 +315,7 @@ main {
   font-size: 0.9rem;
 }
 
-/* ゲーム画面 */
+/* 🎮 ゲーム画面 */
 .hud {
   display: flex;
   flex-wrap: wrap;
@@ -378,7 +378,7 @@ main {
   border-color: var(--danger);
 }
 
-/* 結果画面 */
+/* 🏆 結果画面 */
 .result-table {
   width: 100%;
   border-collapse: collapse;
@@ -404,7 +404,7 @@ main {
   margin-top: 0.6rem;
 }
 
-/* フッター */
+/* 📑 フッター */
 .site-footer {
   color: var(--muted);
   font-size: 0.8rem;
@@ -438,7 +438,7 @@ main {
   color: var(--text);
 }
 
-/* ---------- 5. ユーティリティ・モーション ---------- */
+/* ---------- ✨ ユーティリティ・モーション ---------- */
 @media (prefers-reduced-motion: reduce) {
   .btn,
   .skip-link {
